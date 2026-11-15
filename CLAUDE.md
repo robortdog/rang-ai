@@ -63,13 +63,16 @@ rang-ai/
   truth/                 one truth source (YAML) per client; first one is a fictional demo firm
   scripts/
     ask.py               ask AI the questions, save raw answers   <- v1 done
-    extract.py           pull prices, company names, cited sources <- week 1
+    extract.py           pull prices, company names, cited sources, caveats <- week 1, done
+    aggregate.py         company ranking, price verdicts, source domains (CSV) <- week 1, done
     score.py             compare with the truth source, give verdicts <- week 2
     report.py            build the HTML audit report             <- week 2
   site/                  truth-source page template (static HTML + JSON-LD + llms.txt)
   data/
     raw/<date>/<engine>/ full raw API response for every call (JSON)
     answers.jsonl        normalised answers, one per line
+    extracted.jsonl, domain_classes.json, company_ranking.csv, price_verdicts.csv, source_domains.csv
+                         outputs of extract.py / aggregate.py (domain_classes.json is hand-editable)
   reports/               generated audit reports
   examples/              sanitised sample outputs for the public repo
 ```
