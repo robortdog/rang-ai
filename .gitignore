@@ -1,0 +1,15 @@
+.env
+__pycache__/
+.venv/
+data/raw/
+data/*.jsonl
+truth/*
+!truth/.gitkeep
+reports/*
+!reports/.gitkeep
+
+# Generated tables; curated copies live in examples/
+data/*.csv
+
+# Editor settings
+.vscode/

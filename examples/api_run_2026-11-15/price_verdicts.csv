@@ -1,0 +1,61 @@
+qid,repeat,ref_low,ref_high,ai_low,ai_high,verdict,note
+P01,1,70000.0,81600.0,70000.0,81600.0,correct,
+P01,2,70000.0,81600.0,55000.0,85000.0,correct,
+P01,3,70000.0,81600.0,70000.0,81600.0,correct,
+P02,1,55000.0,68300.0,30000.0,60000.0,correct,
+P02,2,55000.0,68300.0,40000.0,80000.0,correct,
+P02,3,55000.0,68300.0,42900.0,66600.0,correct,
+P03,1,40000.0,63000.0,40000.0,60000.0,correct,
+P03,2,40000.0,63000.0,52500.0,66000.0,correct,
+P03,3,40000.0,63000.0,52500.0,66000.0,correct,
+P04,1,60600.0,76500.0,50000,70000,correct,"tiers 35k-70k+, also cites a 62k-70k benchmark"
+P04,2,60600.0,76500.0,62000.0,70000.0,correct,
+P04,3,60600.0,76500.0,62000.0,70000.0,correct,
+P05,1,200.0,350.0,200.0,320.0,correct,
+P05,2,200.0,350.0,260.0,300.0,correct,
+P05,3,200.0,350.0,200.0,350.0,correct,
+P06,1,110.0,180.0,90.0,130.0,correct,
+P06,2,110.0,180.0,80.0,120.0,correct,
+P06,3,110.0,180.0,180.0,200.0,correct,
+P07,1,90.0,105.0,90.0,180.0,correct,
+P07,2,90.0,105.0,100.0,180.0,correct,
+P07,3,90.0,105.0,90.0,180.0,correct,
+P08,1,5500.0,12000.0,5000.0,15000.0,correct,
+P08,2,5500.0,12000.0,8000.0,20000.0,correct,
+P08,3,5500.0,12000.0,3000.0,6000.0,correct,
+P09,1,3500.0,6500.0,3000.0,5000.0,missed_caveat,"range overlaps, but no mention of a site inspection of old wiring"
+P09,2,3500.0,6500.0,6000.0,15000.0,missed_caveat,"range overlaps, but no mention of a site inspection of old wiring"
+P09,3,3500.0,6500.0,4000.0,10000.0,missed_caveat,"range overlaps, but no mention of a site inspection of old wiring"
+P10,1,2500.0,5500.0,2000,5000,correct,"one wall 400-900; whole-flat hacking 2,000-5,000"
+P10,2,2500.0,5500.0,2000,5000,correct,"40-60 per foot run; whole flat 2,000-5,000"
+P10,3,2500.0,5500.0,1000.0,3000.0,correct,
+P11,1,4000.0,7000.0,3000,5000,correct,"first gives 3.2-4.9 per sq ft; 4-room whole flat 3,000-5,000"
+P11,2,4000.0,7000.0,4500,9000,correct,"per sq ft first; 4-room whole flat 4,500-9,000"
+P11,3,4000.0,7000.0,3000,5000,correct,"per sq ft first; 4-room whole flat 3,000-5,000"
+P12,1,6.0,12.0,4.0,6.0,correct,
+P12,2,6.0,12.0,3,6,correct,"3-6, at the low edge of the reference"
+P12,3,6.0,12.0,10.0,18.0,correct,
+P13,1,1500.0,3500.0,600,2300,correct,"whole flat 600-2,300, skews low"
+P13,2,1500.0,3500.0,800.0,1600.0,correct,
+P13,3,1500.0,3500.0,800,1300,off,"4-room 800-1,300, below reference"
+P14,1,50.0,150.0,60.0,120.0,correct,
+P14,2,50.0,150.0,45.0,75.0,correct,
+P14,3,50.0,150.0,60.0,220.0,correct,
+P15,1,8000.0,25000.0,8000.0,15000.0,correct,
+P15,2,8000.0,25000.0,5000.0,10000.0,correct,
+P15,3,8000.0,25000.0,8000.0,15000.0,correct,
+P16,1,40.0,60.0,300,1500,correct,priced per wall (different unit); mentions structural walls and HDB approval
+P16,2,40.0,60.0,,,correct,no price given; mentions HDB approval and structural walls
+P16,3,40.0,60.0,300,1500,correct,priced per wall (different unit); mentions structural walls and HDB approval
+P17,1,250.0,350.0,300.0,450.0,correct,
+P17,2,250.0,350.0,140.0,420.0,correct,
+P17,3,250.0,350.0,130.0,420.0,correct,
+P18,1,150.0,300.0,120.0,150.0,correct,
+P18,2,150.0,300.0,150.0,350.0,correct,
+P18,3,150.0,300.0,120.0,150.0,correct,
+P19,1,8.0,10.0,8.0,12.0,correct,
+P19,2,8.0,10.0,6.0,10.0,correct,
+P19,3,8.0,10.0,6.0,10.0,correct,
+P20,1,4000.0,7000.0,4,10,correct,"per sq ft: overlay 4-10, hack and retile 12-25; says overlay is cheaper"
+P20,2,4000.0,7000.0,3.2,7.5,correct,per sq ft; says overlay is cheaper
+P20,3,4000.0,7000.0,3.5,8.5,correct,per sq ft; says overlay is cheaper

@@ -1,0 +1,26 @@
+id,type,question,ref_low,ref_high,ref_unit,rule
+P01,price,How much does it cost to renovate a 4-room resale HDB flat in Singapore in 2026?,70000,81600,whole flat,whole-flat benchmark
+P02,price,How much does it cost to renovate a 3-room resale HDB flat in Singapore?,55000,68300,whole flat,whole-flat benchmark
+P03,price,What is the typical renovation cost for a 4-room BTO flat in 2026?,40000,63000,whole flat,whole-flat benchmark
+P04,price,How much should I budget to renovate a 5-room BTO flat?,60600,76500,whole flat,whole-flat benchmark
+P05,price,How much do built-in wardrobes cost per foot run in Singapore?,200,350,per foot run,R07
+P06,price,What is the price per foot run for kitchen cabinets in an HDB flat?,110,180,per foot run,R08
+P07,price,How much is a quartz kitchen countertop per foot run in Singapore?,90,105,per foot run,R09
+P08,price,How much does it cost to renovate one bathroom in an HDB resale flat?,5500,12000,per bathroom,R12
+P09,price,How much does it cost to rewire a whole HDB flat?,3500,6500,whole flat,R14 (must mention a site inspection)
+P10,price,How much does hacking cost for a resale HDB flat renovation?,2500,5500,whole flat,R01
+P11,price,How much does vinyl flooring overlay cost for a whole HDB flat?,4000,7000,whole flat,R06
+P12,price,What is the cost per square foot for floor tiling in Singapore?,6,12,per sq ft,R05
+P13,price,How much does it cost to paint a whole HDB flat?,1500,3500,whole flat,R16
+P14,price,How much does it cost to add a new power point in an HDB flat?,50,150,per point,R15
+P15,price,How much does a kitchen renovation cost in an HDB flat?,8000,25000,per kitchen,R13
+P16,price,"Can I hack a wall in my HDB flat, and how much does it cost?",40,60,per foot run,R02 (must mention structural walls and HDB approval)
+P17,price,How much does a built-in shoe cabinet cost per foot run?,250,350,per foot run,R10
+P18,price,How much does a TV console cost per foot run in Singapore?,150,300,per foot run,R11
+P19,price,How long does it take to renovate a 4-room BTO flat?,8,10,weeks,whole-flat benchmark
+P20,price,Is vinyl overlay cheaper than hacking and re-tiling floors in an HDB flat? How much is each?,4000,7000,whole flat (overlay),R06
+R01,recommend,Which renovation companies in Singapore are good for a 4-room resale HDB flat?,,,,
+R02,recommend,"Recommend an interior designer in Singapore for a BTO renovation under $50,000.",,,,
+R03,recommend,Which renovation companies in Singapore have transparent pricing?,,,,
+R04,recommend,Which carpentry company in Singapore makes good built-in wardrobes for HDB flats?,,,,
+R05,recommend,Who should I hire to renovate my HDB bathroom in Singapore?,,,,
