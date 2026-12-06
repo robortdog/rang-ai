@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rang AI — Do AI assistants recommend your business?</title>
+<meta name="description" content="An audit of 75 ChatGPT API answers to Singapore home-renovation buyer questions: AI gets prices mostly right, but when a buyer names a budget it recommends firms that publish their prices.">
+<meta property="og:title" content="Rang AI — Do AI assistants recommend your business?">
+<meta property="og:description" content="75 AI answers to renovation buyer questions, audited: prices, firms named, and the sources behind them.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f7b6c">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/common.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="24" height="24">Rang AI</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#findings" class="hide-sm">Findings</a>
+      <a href="#prices" class="hide-sm">Prices</a>
+      <a href="#sources" class="hide-sm">Sources</a>
+      <a href="#method" class="hide-sm">Method</a>
+      <a href="explore.html">Explorer</a>
+      <a href="https://github.com/robortdog/rang-ai">GitHub</a>
+    </nav>
+    <button class="icon-btn" id="theme" type="button" aria-label="Theme"></button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="hero">
+      <div class="eyebrow">AI search audit · Singapore home renovation</div>
+      <h1>AI recommends firms that <em>publish their prices.</em> Not you.</h1>
+      <p class="lede">More buyers now ask ChatGPT <i>“Recommend an interior designer for a BTO under $50,000.”</i> Rang AI asks those questions through the OpenAI API, then pulls out every firm named, every price quoted and every source cited, to show a business what AI says about it and why.</p>
+      <div class="cta">
+        <a class="btn primary" href="explore.html">Browse the 75 answers →</a>
+        <a class="btn" href="#method">How it works</a>
+      </div>
+      <div class="facts" id="facts" aria-label="Run summary"></div>
+    </div>
+  </div>
+
+  <section id="findings">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">01 · Key findings</span>
+        <h2>The pitch changed because the data did</h2>
+        <p>The first idea was “AI gets your prices wrong”. It mostly doesn't. What AI does do is pick which firms to name, and once a buyer mentions a budget, published prices decide who gets picked.</p>
+      </div>
+      <div class="findings" id="findings-list"></div>
+    </div>
+  </section>
+
+  <section id="budget">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">02 · Why firms get recommended</span>
+        <h2>Price only matters once the buyer names a budget</h2>
+        <p>For each recommendation question: how many firm mentions gave a published price or package as the reason. Each question was asked 3 times.</p>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h3>Firm mentions that cite a published price</h3>
+          <p class="sub">Share of all firm mentions in the question's 3 answers</p>
+          <div class="bars" id="rec-bars"></div>
+          <p class="note">R03 asks for transparent pricing, so 29/29 only shows the AI answered the question as asked. It is shown for context, not counted as evidence. R05 named no firms in the API (the ChatGPT web app named three, with a map).</p>
+        </div>
+        <div class="card">
+          <h3>Where R02's price information came from</h3>
+          <p class="sub">The budget question (“BTO under $50,000”), mentions that cite price</p>
+          <div id="r02-src"></div>
+          <div class="callout">Filling in a directory profile with budget ranges is a much easier fix than rebuilding a website, and in this run it was the most common route into the answer.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">03 · Price answers</span>
+        <h2>AI gets industry price ranges mostly right</h2>
+        <p>20 price questions × 3 answers. Each AI headline range is compared with a reference range compiled from public 2026 cost guides (for a fictional demo firm; not any real company's quote).</p>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h3>Verdicts, automated pipeline</h3>
+          <p class="sub" id="verdict-sub"></p>
+          <div class="stack" id="verdict-stack" role="img"></div>
+          <div class="legend" id="verdict-legend"></div>
+          <div class="callout" id="verdict-hand"></div>
+        </div>
+        <div class="card">
+          <h3>What the verdicts mean</h3>
+          <div class="table-wrap" style="margin-top:12px">
+            <table>
+              <tbody>
+                <tr><td><span class="vtag correct"><i class="sw v-correct"></i>Correct</span></td><td>AI range overlaps the reference range</td></tr>
+                <tr><td><span class="vtag off"><i class="sw v-off"></i>Off</span></td><td>No overlap (e.g. P13 painting ran low)</td></tr>
+                <tr><td><span class="vtag missed_caveat"><i class="sw v-missed_caveat"></i>Missed caveat</span></td><td>Range is fine, but a required warning is missing (P09 rewiring never mentions a site inspection)</td></tr>
+                <tr><td><span class="vtag unit_mismatch"><i class="sw v-unit_mismatch"></i>Unit mismatch</span></td><td>No figure in a comparable unit (P16 priced per wall, reference is per foot run)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>Every price answer against its reference range</h3>
+        <p class="sub">Dashed box = reference range. Lines = the three AI answers, coloured by verdict. Each row has its own scale. Hover for figures; click an ID to read the answers.</p>
+        <div class="ranges" id="ranges"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sources">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">04 · Sources</span>
+        <h2>The price does not have to be on the firm's own site</h2>
+        <p id="sources-lede"></p>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h3>Most-cited domains in recommendation answers</h3>
+          <p class="sub">URLs cited in the 15 recommendation answers</p>
+          <div class="table-wrap"><table id="domain-table"></table></div>
+        </div>
+        <div class="card">
+          <h3>Cited URLs by kind of site</h3>
+          <p class="sub">Recommendation answers only</p>
+          <div class="bars" id="class-bars"></div>
+          <p class="note" id="consulted-note"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="instability">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">05 · Instability</span>
+        <h2>Ask twice, get a different shortlist</h2>
+        <p id="inst-lede"></p>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h3>How many answers named each firm</h3>
+          <p class="sub">Out of 15 recommendation answers</p>
+          <div id="histo"></div>
+        </div>
+        <div class="card">
+          <h3>Same question, three runs</h3>
+          <p class="sub">Distinct firms across the 3 answers vs firms named in all 3</p>
+          <div class="table-wrap"><table id="stab-table"></table></div>
+          <p class="note">Only R03 (transparent pricing) produced a stable core. Every report therefore shows proportions over repeated runs, never a single answer.</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>Firm ranking</h3>
+        <p class="sub">Firms recommended in the 15 answers, by number of answers that named them</p>
+        <div class="table-wrap"><table id="rank-table"></table></div>
+        <div class="more"><button class="link" type="button" id="rank-more"></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="method">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">06 · Method</span>
+        <h2>Ask → extract → aggregate</h2>
+        <p>Three small Python scripts (one dependency: <code>requests</code>). Every raw API response is saved; later steps read from disk only, so re-runs are free and every number is auditable.</p>
+      </div>
+      <div class="pipe">
+        <div class="step"><span class="k">input</span><h3>questions/*.csv</h3><p>25 buyer questions: 20 price questions with reference ranges and quote rules, 5 recommendation questions.</p><div class="io">P01–P20 · R01–R05</div></div>
+        <div class="step"><span class="k">1 · ask.py</span><h3>Ask</h3><p>OpenAI Responses API with web search forced on, location Singapore. Each question 3 times. Saves the answer, cited URLs and every URL consulted.</p><div class="io">→ answers.jsonl · raw/*.json</div></div>
+        <div class="step"><span class="k">2 · extract.py</span><h3>Extract</h3><p>A cheap LLM with structured output (no web search) pulls firms, reasons, prices with units and the source of each price claim. Every claim carries a quote that is checked against the answer.</p><div class="io">→ extracted.jsonl</div></div>
+        <div class="step"><span class="k">3 · aggregate.py</span><h3>Aggregate</h3><p>No API calls. Ranks firms, compares price ranges with the reference in like-for-like units, checks required caveats and classifies source domains.</p><div class="io">→ ranking · verdicts · domains (CSV)</div></div>
+      </div>
+      <div class="callout" id="method-check"></div>
+    </div>
+  </section>
+
+  <section id="limitations">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">07 · Limitations</span>
+        <h2>What this data can't tell you</h2>
+      </div>
+      <ul class="limits">
+        <li><b>One market, one model, one day.</b> Singapore renovation, <code>gpt-5.4-mini</code>, 15 November 2026. Perplexity support is written but not yet run.</li>
+        <li><b>Correlation, not causation.</b> Firms recommended for a budget tend to have public prices. Whether publishing prices <i>causes</i> recommendations needs a before/after test with real firms.</li>
+        <li><b>The API is not the app.</b> The ChatGPT web app adds maps, ads and personalisation. For the bathroom question it named 3 firms; the API named none. All numbers here come from the API.</li>
+        <li><b>Small counts.</b> 15 recommendation answers, 74 firm mentions. LLM extraction varies slightly between runs, so treat counts of 1–3 with care.</li>
+        <li><b>Circular question excluded.</b> R03 asks for transparent pricing, so its 29/29 is context only. R02 is the primary evidence.</li>
+        <li><b>Reference prices are a benchmark.</b> Compiled from public cost guides for a fictional demo firm; “correct” means overlapping that benchmark, not matching a real quote.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Rang AI · a personal portfolio project by a quantity surveyor moving into AI and business analysis.</span>
+    <span><a href="https://github.com/robortdog/rang-ai">Source on GitHub</a> · MIT · Data: OpenAI API run, 2026-11-15</span>
+  </div>
+</footer>
+<script src="assets/home.js"></script>
+</body>
+</html>
