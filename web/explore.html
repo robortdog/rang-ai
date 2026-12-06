@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer Explorer — Rang AI</title>
+<meta name="description" content="Browse all 75 AI answers to 25 Singapore renovation buyer questions: the answer text, firms named and why, price verdicts and every source cited.">
+<meta name="theme-color" content="#0f7b6c">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/common.js"></script>
+</head>
+<body>
+<a class="skip" href="#detail">Skip to answer</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="24" height="24">Rang AI</a>
+    <nav class="nav" aria-label="Pages">
+      <a href="./#findings" class="hide-sm">Findings</a>
+      <a href="./#method" class="hide-sm">Method</a>
+      <a href="explore.html" aria-current="page">Explorer</a>
+      <a href="https://github.com/robortdog/rang-ai">GitHub</a>
+    </nav>
+    <button class="icon-btn" id="theme" type="button" aria-label="Theme"></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div style="padding-top:28px">
+    <div class="eyebrow" style="margin-bottom:8px">Answer explorer</div>
+    <p class="muted" style="margin:0;max-width:70ch">All 25 buyer questions, each asked 3 times through the OpenAI API with web search (location Singapore, 15 Nov 2026). Pick a question to read the AI's answers, the firms it named and why, and the sources behind them.</p>
+  </div>
+  <div class="ex-layout">
+    <aside class="ex-side" aria-label="Questions">
+      <div class="ex-filter">
+        <div class="seg-ctl" role="group" aria-label="Question type">
+          <button type="button" data-f="all" aria-pressed="true">All 25</button>
+          <button type="button" data-f="recommend" aria-pressed="false">Recommend</button>
+          <button type="button" data-f="price" aria-pressed="false">Price</button>
+        </div>
+        <input id="search" type="search" placeholder="Search questions, firms, domains…" aria-label="Search">
+      </div>
+      <ul class="qlist" id="qlist"></ul>
+    </aside>
+    <div class="ex-main" id="detail" aria-live="polite">
+      <div class="card"><p class="empty">Loading…</p></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Answers are model output shown as returned by the API; firm names are not endorsements.</span>
+    <span><a href="https://github.com/robortdog/rang-ai">Source on GitHub</a> · Data: OpenAI API run, 2026-11-15</span>
+  </div>
+</footer>
+<script src="vendor/marked-15.0.12.min.js"></script>
+<script src="vendor/purify-3.2.6.min.js"></script>
+<script src="assets/explore.js"></script>
+</body>
+</html>
